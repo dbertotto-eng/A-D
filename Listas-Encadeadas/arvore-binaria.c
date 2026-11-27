@@ -1,13 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct arvore {
+typedef struct arvore {
     int valor;
     struct arvore *sad; // sub-árvore direita
     struct arvore *sae; // sub-árvore esquerda
-};
-
-typedef struct arvore galho;
+}galho;
 
 galho* cria_arvore() {
     return NULL;
@@ -28,14 +26,14 @@ void mostra_arvore(galho* t) {
 }
 
 void insere_dado_arvore(galho** t, int num) {
-    if (*t == NULL) {
+    if (*t == NULL) { 
         *t = (galho*)malloc(sizeof(galho));
         (*t)->sae = NULL;
         (*t)->sad = NULL;
         (*t)->valor = num;
     } else {
         if (num < (*t)->valor) {
-            insere_dado_arvore(&(*t)->sae, num);
+            insere_dado_arvore(&(*t)->sae, num);//
         }
         if (num > (*t)->valor) {
             insere_dado_arvore(&(*t)->sad, num);
