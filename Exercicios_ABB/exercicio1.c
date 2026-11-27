@@ -55,6 +55,14 @@ int busca(galho* t, int num){
     
 }
 
+int contaNo(galho* t){
+    if (vazia(t))
+    {
+        return 0;
+    }
+    return 1 + contaNo(t->sae) + contaNo(t->sad);
+}
+
 int main(){
     
     galho *t = criaArvore();
@@ -74,6 +82,7 @@ int main(){
         printf("Arvore com elementos");
     }
     
-
+    printf("Quantidade de nos: %d", contaNo(t));
+    
     return 0;
 }
